@@ -326,7 +326,7 @@
             <!-- Emergencias 24/7 -->
             <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-primary/30 transition-all duration-300 flex flex-col group">
                 <div class="relative h-52 overflow-hidden">
-                    <img src="{{ asset('images/surhospital/emergencias-24h.jpg') }}" alt="Área de Emergencias SurHospital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="{{ asset('images/surhospital/hero-clinic.jpg') }}" alt="Área de Emergencias SurHospital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute top-4 left-4">
                         <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white shadow-md">
                             Emergencias Inmediatas
@@ -362,8 +362,8 @@
 
             <!-- Hospitalización & Cuidados Críticos -->
             <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-primary/30 transition-all duration-300 flex flex-col group">
-                <div class="relative h-52 overflow-hidden bg-slate-900">
-                    <img src="{{ asset('images/surhospital/hero-clinic.jpg') }}" alt="Hospitalización SurHospital" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                <div class="relative h-52 overflow-hidden">
+                    <img src="{{ asset('images/surhospital/hospitalizacion-uci.jpg') }}" alt="Hospitalización y UCI SurHospital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute top-4 left-4">
                         <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-teal-600 text-white shadow-md">
                             Confort & Monitoreo
