@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/agendar', [HomeController::class, 'booking'])->name('booking');
+Route::get('/politica-de-privacidad', [HomeController::class, 'privacyPolicy'])->name('privacy.policy');
 Route::get('/csrf-token', fn () => response()->json(['token' => csrf_token()]))->name('csrf.token');
 Route::get('/consultar-cedula/{cedula}', [CedulaLookupController::class, 'lookup'])->name('cedula.lookup');
 

@@ -325,9 +325,10 @@
                     <span class="text-xs text-slate-700 leading-relaxed">
                         Declaro que he leído y autorizo el tratamiento de mis datos personales y clínicos conforme a la 
                         <strong>Ley Orgánica de Protección de Datos Personales (LOPDP)</strong> del Ecuador y la 
-                        <button type="button" @click="showConsentModal = true" class="text-brand-primary underline font-bold hover:text-brand-primary-dark">
+                        <a href="{{ route('privacy.policy') }}" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline font-bold hover:text-brand-primary-dark inline-flex items-center gap-1">
                             Política de Privacidad y Consentimiento Informado
-                        </button> de SurHospital.
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a> de SurHospital.
                     </span>
                 </label>
             </div>
@@ -405,7 +406,7 @@
             </div>
 
             <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-                <a href="https://www.abogadoslatam.com/politicas/surhospital/salud" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-primary font-bold hover:underline inline-flex items-center gap-1">
+                <a href="{{ route('privacy.policy') }}" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-primary font-bold hover:underline inline-flex items-center gap-1">
                     Ver documento legal en línea
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>

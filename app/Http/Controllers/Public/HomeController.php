@@ -33,4 +33,9 @@ class HomeController extends Controller
 
         return view('public.booking');
     }
+
+    public function privacyPolicy(): View
+    {
+        return view('public.privacy-policy');
+    }
 }

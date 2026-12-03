@@ -535,7 +535,7 @@
                                     <input type="checkbox" wire:model="dataConsent" class="mt-0.5 h-4 w-4 rounded text-brand-primary focus:ring-brand-primary cursor-pointer" />
                                     <span class="text-xs text-slate-700 leading-relaxed">
                                         El paciente ha sido informado y <strong>autoriza el tratamiento de sus datos personales y de salud</strong> conforme a la <strong>Ley Orgánica de Protección de Datos Personales (LOPDP)</strong> del Ecuador para la gestión de su cita médica y ficha clínica institucional.
-                                        <a href="https://www.abogadoslatam.com/politicas/surhospital/salud" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 ml-1">
+                                        <a href="{{ route('privacy.policy') }}" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 ml-1">
                                             Ver Políticas de Privacidad
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                                         </a>
@@ -550,7 +550,7 @@
                                     <input type="checkbox" wire:model="dataConsent" class="mt-0.5 h-4 w-4 rounded text-brand-primary focus:ring-brand-primary cursor-pointer" />
                                     <span class="text-xs text-slate-700 leading-relaxed">
                                         He leído y autorizo el tratamiento de mis datos personales y de salud conforme a la <strong>Ley Orgánica de Protección de Datos Personales (LOPDP)</strong> del Ecuador.
-                                        <a href="https://www.abogadoslatam.com/politicas/surhospital/salud" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 ml-1">
+                                        <a href="{{ route('privacy.policy') }}" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:underline inline-flex items-center gap-1 ml-1">
                                             Ver Políticas de Privacidad
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                                         </a>

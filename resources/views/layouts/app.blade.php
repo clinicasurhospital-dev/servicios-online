@@ -289,10 +289,21 @@
                 </div>
             </div>
 
-            <!-- Bottom White Label Row -->
-            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; {{ date('Y') }} {{ $branding->clientName() }}. Todos los derechos reservados.</p>
-                <x-brand.nexaris-logo variant="footer" />
+            <!-- Legal Links & White Label Row -->
+            <div class="pt-8 border-t border-slate-800 space-y-4">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1.5 text-xs text-slate-400">
+                    <a href="{{ route('privacy.policy') }}" class="hover:text-white transition-colors font-medium">Política de Privacidad</a>
+                    <span class="text-slate-700" aria-hidden="true">|</span>
+                    <a href="{{ route('privacy.policy') }}#cookies" class="hover:text-white transition-colors font-medium">Cookies</a>
+                    <span class="text-slate-700" aria-hidden="true">|</span>
+                    <a href="{{ route('privacy.policy') }}#derechos-proteccion-datos" class="hover:text-white transition-colors font-medium">Derechos de Protección de Datos</a>
+                    <span class="text-slate-700" aria-hidden="true">|</span>
+                    <a href="{{ route('privacy.policy') }}#terminos-condiciones" class="hover:text-white transition-colors font-medium">Términos y Condiciones</a>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>&copy; {{ date('Y') }} {{ $branding->clientName() }}. Todos los derechos reservados.</p>
+                    <x-brand.nexaris-logo variant="footer" />
+                </div>
             </div>
         </div>
     </footer>

@@ -89,9 +89,20 @@
 
     <!-- Simple Patient Footer -->
     <footer class="bg-white border-t border-slate-100 py-6 text-center text-xs text-slate-400">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>{{ $branding->clientName() }} — Centro Médico</span>
-            <x-brand.nexaris-logo variant="footer" />
+        <div class="max-w-4xl mx-auto px-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-slate-500">
+                <a href="{{ route('privacy.policy') }}" class="hover:text-brand-primary transition-colors">Política de Privacidad</a>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <a href="{{ route('privacy.policy') }}#cookies" class="hover:text-brand-primary transition-colors">Cookies</a>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <a href="{{ route('privacy.policy') }}#derechos-proteccion-datos" class="hover:text-brand-primary transition-colors">Derechos de Protección de Datos</a>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <a href="{{ route('privacy.policy') }}#terminos-condiciones" class="hover:text-brand-primary transition-colors">Términos y Condiciones</a>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+                <span>{{ $branding->clientName() }} — Centro Médico</span>
+                <x-brand.nexaris-logo variant="footer" />
+            </div>
         </div>
     </footer>
 
