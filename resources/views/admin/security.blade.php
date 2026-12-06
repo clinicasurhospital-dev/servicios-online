@@ -5,19 +5,20 @@
 @section('content')
 <script>
     window.securityRoles = @json($roles);
+    window.securityModulePerms = @json(collect($modules)->map(fn($m) => array_keys($m['permissions'])));
 </script>
 
 <div class="space-y-6 animate-fadeIn" x-data="{
     activeTab: 'roles_matrix', // 'roles_matrix' or 'user_assignment'
     selectedRoleId: {{ $roles->firstWhere('name', 'ADMIN')?->id ?? ($roles->first()?->id ?? 1) }},
-    rolesList: @json($roles),
+    rolesList: window.securityRoles,
     currentRolePermissions: [],
     init() {
         this.loadRolePermissions(this.selectedRoleId);
     },
     loadRolePermissions(roleId) {
         this.selectedRoleId = roleId;
-        const found = this.rolesList.find(r => r.id === roleId);
+        const found = this.rolesList.find(r => Number(r.id) === Number(roleId));
         if (found && found.permissions) {
             this.currentRolePermissions = found.permissions.map(p => p.name);
         } else {
@@ -160,9 +161,6 @@
                     <!-- Modules Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                         @foreach($modules as $mKey => $mod)
-                            @php
-                                $permKeys = array_keys($mod['permissions']);
-                            @endphp
                             <div class="bg-white rounded-3xl border border-slate-100 shadow-xs p-5 flex flex-col justify-between hover:shadow-sm transition-shadow">
                                 <div class="space-y-3">
                                     <!-- Module Header -->
@@ -179,7 +177,7 @@
                                     <div class="flex items-center justify-end space-x-2 text-[10px] text-brand-primary font-bold">
                                         <button
                                             type="button"
-                                            @click="toggleModuleAll(@json($permKeys), true)"
+                                            @click="toggleModuleAll(window.securityModulePerms['{{ $mKey }}'] || [], true)"
                                             class="hover:underline cursor-pointer"
                                         >
                                             + Todos
@@ -187,7 +185,7 @@
                                         <span class="text-slate-300">|</span>
                                         <button
                                             type="button"
-                                            @click="toggleModuleAll(@json($permKeys), false)"
+                                            @click="toggleModuleAll(window.securityModulePerms['{{ $mKey }}'] || [], false)"
                                             class="hover:underline text-slate-400 hover:text-rose-600 cursor-pointer"
                                         >
                                             Ninguno

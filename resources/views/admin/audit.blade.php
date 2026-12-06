@@ -3,7 +3,7 @@
 @section('title', 'Auditoría & Trazabilidad — ' . config('branding.app_name'))
 
 @section('content')
-<div class="space-y-6 animate-fadeIn" x-data="{ payloadModal: false, selectedLog: null, logsMap: @json($logs->keyBy('id')) }">
+<div class="space-y-6 animate-fadeIn" x-data="{ payloadModal: false, selectedLog: null, logsMap: {{ \Illuminate\Support\Js::from($logs->keyBy('id')) }} }">
     <!-- Header with Filters -->
     <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
