@@ -1,0 +1,48 @@
+name: PHP Laravel Test Suite & Code Style
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'app/**'
+      - 'bootstrap/**'
+      - 'config/**'
+      - 'database/**'
+      - 'resources/**'
+      - 'routes/**'
+      - 'tests/**'
+      - 'composer.json'
+      - 'composer.lock'
+      - '.github/workflows/php_ci.yml'
+
+jobs:
+  test:
+    name: Run PHPUnit & Pint
+    if: github.repository == 'alfjose19895/nexaris-link'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_sqlite, pdo_mysql, bcmath, pcntl, gd, zip
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Prepare Environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Check Code Style (Pint)
+        continue-on-error: true
+        run: ./vendor/bin/pint --test
+
+      - name: Execute Tests (PHPUnit)
+        run: ./vendor/bin/phpunit

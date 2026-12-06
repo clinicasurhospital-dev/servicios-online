@@ -6,6 +6,7 @@ on:
 
 jobs:
   deploy:
+    if: github.repository == 'clinicasurhospital-dev/servicios-online'
     runs-on: self-hosted
 
     steps:

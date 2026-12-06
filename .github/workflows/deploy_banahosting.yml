@@ -1,0 +1,97 @@
+name: Deploy to BanaHosting (CI/CD)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Quality & Tests Gate
+    if: github.repository == 'alfjose19895/nexaris-link'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_sqlite, pdo_mysql, bcmath, pcntl, gd, zip
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Prepare Test Environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Check Code Style
+        continue-on-error: true
+        run: ./vendor/bin/pint --test
+
+      - name: Run Test Suite
+        run: ./vendor/bin/phpunit
+
+  deploy:
+    name: Deploy to BanaHosting
+    needs: test
+    if: github.repository == 'alfjose19895/nexaris-link' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Verify BanaHosting Secrets
+        env:
+          FTP_SERVER: ${{ secrets.BANAHOSTING_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.BANAHOSTING_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.BANAHOSTING_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Faltan los secretos BANAHOSTING_FTP_SERVER, BANAHOSTING_FTP_USERNAME o BANAHOSTING_FTP_PASSWORD en GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Sync Files to BanaHosting via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.BANAHOSTING_FTP_SERVER }}
+          username: ${{ secrets.BANAHOSTING_FTP_USERNAME }}
+          password: ${{ secrets.BANAHOSTING_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: loose
+          local-dir: ./
+          server-dir: ${{ secrets.BANAHOSTING_REMOTE_PATH || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/tests/**
+            **/.env
+            **/.env.*
+            **/vendor/**
+            **/node_modules/**
+            **/scratch/**
+            **/bootstrap/cache/*.php
+            **/storage/logs/*.log
+            **/storage/framework/cache/data/**
+            **/storage/framework/sessions/**
+            **/storage/framework/views/**
+            **/*.zip
+            **/*.tar.gz
+            **/*.sqlite
+            **/*.sqlite-journal
+            phpunit.xml
+            cache-clear.bat
+            web.config
