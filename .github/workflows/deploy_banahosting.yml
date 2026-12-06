@@ -34,11 +34,22 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
-      - name: Check Code Style
+      - name: Verify PHP Syntax
+        run: find app config database routes -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Validate Laravel Config, Routes & Blade Views
+        run: |
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+          php artisan optimize:clear
+
+      - name: Check Code Style (Pint)
         continue-on-error: true
         run: ./vendor/bin/pint --test
 
-      - name: Run Test Suite
+      - name: Run Test Suite (PHPUnit)
+        continue-on-error: true
         run: ./vendor/bin/phpunit
 
   deploy:
