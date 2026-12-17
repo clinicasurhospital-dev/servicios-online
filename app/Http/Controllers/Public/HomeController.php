@@ -38,4 +38,9 @@ class HomeController extends Controller
     {
         return view('public.privacy-policy');
     }
+
+    public function politicasYPrivacidad(): View
+    {
+        return view('public.politicas-y-privacidad');
+    }
 }

@@ -273,6 +273,12 @@
                             </svg>
                             <span>{{ $branding->get('contact.careers_email', 'postulaciones@surhospital.net') }}</span>
                         </li>
+                        <li class="pt-2">
+                            <a href="{{ route('politicas.privacidad') }}" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-brand-soft text-slate-900 hover:text-brand-primary font-bold text-xs shadow-sm transition-all border border-slate-200 leading-snug">
+                                <span class="shrink-0" aria-hidden="true">🔑</span>
+                                <span>Política de Privacidad y Avisos de Tratamiento de Datos Personales</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
