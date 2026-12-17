@@ -61,7 +61,7 @@ class AppointmentBookingService
 
             $initialStatus = match ($dto->paymentMethod) {
                 'CREDIT_CARD' => AppointmentStatus::CONFIRMED,
-                'PAYMENT_LINK', 'BANK_TRANSFER', 'TRANSFER', 'ONLINE' => AppointmentStatus::PENDING_PAYMENT,
+                'PAYPHONE', 'PAYMENT_LINK', 'BANK_TRANSFER', 'TRANSFER', 'ONLINE' => AppointmentStatus::PENDING_PAYMENT,
                 default => AppointmentStatus::PENDING,
             };
 
@@ -82,6 +82,7 @@ class AppointmentBookingService
 
             // 5. Create initial payment record
             $paymentMethodEnum = match ($dto->paymentMethod) {
+                'PAYPHONE' => PaymentMethod::PAYPHONE,
                 'CREDIT_CARD' => PaymentMethod::CREDIT_CARD,
                 'PAYMENT_LINK' => PaymentMethod::PAYMENT_LINK,
                 'BANK_TRANSFER', 'TRANSFER' => PaymentMethod::BANK_TRANSFER,
@@ -98,6 +99,7 @@ class AppointmentBookingService
             Payment::create([
                 'appointment_id' => $appointment->id,
                 'payment_method' => $paymentMethodEnum,
+                'gateway_name' => $dto->paymentMethod === 'PAYPHONE' ? 'payphone' : null,
                 'amount' => $dto->price,
                 'currency' => 'USD',
                 'status' => $paymentStatus,

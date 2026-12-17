@@ -20,6 +20,7 @@ use App\Http\Controllers\Patient\PatientPortalController;
 use App\Http\Controllers\Public\CedulaLookupController;
 use App\Http\Controllers\Public\DoctorReviewPublicController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\PayphoneController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,6 +32,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/agendar', [HomeController::class, 'booking'])->name('booking');
 Route::get('/politica-de-privacidad', [HomeController::class, 'privacyPolicy'])->name('privacy.policy');
 Route::get('/politicasyprivacidad', [HomeController::class, 'politicasYPrivacidad'])->name('politicas.privacidad');
+Route::get('/pagos/payphone/checkout/{appointment}', [PayphoneController::class, 'checkout'])->name('payphone.checkout');
+Route::get('/pagos/payphone/callback', [PayphoneController::class, 'callback'])->name('payphone.callback');
 Route::get('/csrf-token', fn () => response()->json(['token' => csrf_token()]))->name('csrf.token');
 Route::get('/consultar-cedula/{cedula}', [CedulaLookupController::class, 'lookup'])->name('cedula.lookup');
 

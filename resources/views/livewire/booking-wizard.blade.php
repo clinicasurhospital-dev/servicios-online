@@ -647,8 +647,32 @@
                 </div>
 
                 <!-- Tabs / Opciones de Pago con Radio Indicator -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-                    {{-- Opción 1: Tarjeta de Débito/Crédito (Oculta temporalmente a petición del usuario) --}}
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
+                    <!-- Opción 1: Payphone Cajita de Pagos (Tarjetas / App Payphone) -->
+                    <button type="button" wire:click="$set('paymentMethod', 'PAYPHONE')" class="p-4 rounded-2xl border-2 text-left transition-all cursor-pointer group relative {{ $paymentMethod === 'PAYPHONE' ? 'border-orange-500 bg-orange-50/50 ring-2 ring-orange-500/20 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300' }}">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-base shadow-sm">
+                                P
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                @if($paymentMethod === 'PAYPHONE')
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase text-orange-700 bg-white px-2 py-0.5 rounded-md border border-orange-300 shadow-xs">
+                                        ✓ Activo
+                                    </span>
+                                @endif
+                                <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all {{ $paymentMethod === 'PAYPHONE' ? 'border-orange-500 bg-orange-500 ring-2 ring-orange-500/20' : 'border-slate-300 bg-white group-hover:border-slate-400' }}">
+                                    @if($paymentMethod === 'PAYPHONE')
+                                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                        <h4 class="font-bold {{ $paymentMethod === 'PAYPHONE' ? 'text-orange-700' : 'text-slate-900' }} text-sm">Payphone en Línea</h4>
+                        <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-100 text-orange-800 mt-1">Tarjeta / App • Inmediato</span>
+                        <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">Paga con Visa, Mastercard, Diners, Discover o Saldo Payphone.</p>
+                    </button>
+
+                    {{-- Opción legacy: Tarjeta directa (Oculta) --}}
                     @if(false)
                     <button type="button" wire:click="$set('paymentMethod', 'CREDIT_CARD')" class="p-4 rounded-2xl border-2 text-left transition-all cursor-pointer group relative {{ $paymentMethod === 'CREDIT_CARD' ? 'border-brand-primary bg-brand-soft/60 ring-2 ring-brand-primary/25 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300' }}">
                         <div class="flex items-center justify-between mb-2.5">
@@ -725,7 +749,53 @@
 
                 <!-- CONTENIDO SEGÚN MÉTODO DE PAGO SELECCIONADO -->
 
-                <!-- 1. PASARELA TARJETA CON DISEÑO PROFESIONAL Y VIRTUAL CARD PREVIEW (Oculta temporalmente) -->
+                <!-- 1. PAYPHONE CAJITA DE PAGOS V2.0 -->
+                @if($paymentMethod === 'PAYPHONE')
+                    <div class="p-6 sm:p-7 rounded-3xl bg-orange-50/40 border-2 border-orange-200/90 shadow-sm animate-fadeIn space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-orange-200/60">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-md shadow-orange-500/20">
+                                    P
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-black text-slate-900 text-base">Cajita de Pagos Oficial Payphone</h4>
+                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">Confirmación Inmediata</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                        Al presionar el botón inferior se reservará tu horario y se abrirá la <strong>Cajita de Pagos segura de Payphone</strong> para completar tu transacción con tarjeta de crédito/débito o tu App Payphone.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3.5 rounded-2xl bg-white border border-orange-100 flex items-center gap-2.5">
+                                <span class="text-lg">💳</span>
+                                <div>
+                                    <strong class="block text-slate-800">Tarjetas Nacionales e Int.</strong>
+                                    <span class="text-[11px] text-slate-500">Visa, Mastercard, Diners, Discover</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white border border-orange-100 flex items-center gap-2.5">
+                                <span class="text-lg">📱</span>
+                                <div>
+                                    <strong class="block text-slate-800">App / Saldo Payphone</strong>
+                                    <span class="text-[11px] text-slate-500">Pago directo desde tu celular</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white border border-orange-100 flex items-center gap-2.5">
+                                <span class="text-lg">🔒</span>
+                                <div>
+                                    <strong class="block text-slate-800">Validación Automática</strong>
+                                    <span class="text-[11px] text-slate-500">Confirmación instantánea de tu cita</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                <!-- 1B. PASARELA TARJETA CON DISEÑO PROFESIONAL Y VIRTUAL CARD PREVIEW (Oculta temporalmente) -->
                 @if(false && $paymentMethod === 'CREDIT_CARD')
                     <div class="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm animate-fadeIn space-y-6">
                         <!-- Selector de Pasarela Integrada -->
@@ -1191,8 +1261,10 @@
                     <div class="text-xs text-slate-500">
                         Total a Procesar: <strong class="text-brand-primary font-black text-base sm:text-lg">${{ number_format($amount, 0) }} USD</strong>
                     </div>
-                    <button type="button" wire:click="confirmBooking" wire:loading.attr="disabled" class="px-8 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-brand-primary hover:bg-brand-primary-dark transition-all shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/40 cursor-pointer flex items-center gap-2">
-                        <span wire:loading.remove>Formalizar y Confirmar Cita</span>
+                    <button type="button" wire:click="confirmBooking" wire:loading.attr="disabled" class="px-8 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white {{ (!$isManual && $paymentMethod === 'PAYPHONE') ? 'bg-orange-500 hover:bg-orange-600 shadow-orange-500/25 hover:shadow-orange-500/40' : 'bg-brand-primary hover:bg-brand-primary-dark shadow-brand-primary/25 hover:shadow-brand-primary/40' }} transition-all shadow-lg cursor-pointer flex items-center gap-2">
+                        <span wire:loading.remove>
+                            {{ (!$isManual && $paymentMethod === 'PAYPHONE') ? 'Continuar al Pago con Payphone' : 'Formalizar y Confirmar Cita' }}
+                        </span>
                         <span wire:loading class="flex items-center space-x-2">
                             <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                             <span>Procesando reserva...</span>

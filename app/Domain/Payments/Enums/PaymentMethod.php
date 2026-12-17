@@ -5,6 +5,7 @@ namespace App\Domain\Payments\Enums;
 enum PaymentMethod: string
 {
     case ONLINE = 'ONLINE';
+    case PAYPHONE = 'PAYPHONE';
     case CREDIT_CARD = 'CREDIT_CARD';
     case PAYMENT_LINK = 'PAYMENT_LINK';
     case BANK_TRANSFER = 'BANK_TRANSFER';
@@ -15,6 +16,7 @@ enum PaymentMethod: string
     public function label(): string
     {
         return match ($this) {
+            self::PAYPHONE => 'Payphone (Tarjeta / App Payphone)',
             self::CREDIT_CARD => 'Tarjeta de Débito / Crédito',
             self::PAYMENT_LINK => 'Enlace de Pago DataLink',
             self::ONLINE => 'Pago en Línea',

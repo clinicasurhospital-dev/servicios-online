@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -71,7 +72,7 @@ class BookingWizard extends Component
     public string $provinceName = '';
 
     // Step 4: Payment Selection & Gateway Demo Data
-    public string $paymentMethod = 'BANK_TRANSFER'; // CREDIT_CARD (temporarily hidden), PAYMENT_LINK, BANK_TRANSFER, CASH, CARD_ONSITE
+    public string $paymentMethod = 'PAYPHONE'; // PAYPHONE, CREDIT_CARD (hidden), PAYMENT_LINK, BANK_TRANSFER, CASH, CARD_ONSITE
     public string $cardHolder = '';
     public string $cardNumber = '';
     public string $cardExpiry = '';
@@ -229,7 +230,7 @@ class BookingWizard extends Component
 
         $this->isManual = $isManual;
         $this->selectedDate = now()->addDay()->format('Y-m-d');
-        $this->paymentMethod = $isManual ? 'PAYMENT_LINK' : 'BANK_TRANSFER';
+        $this->paymentMethod = $isManual ? 'PAYMENT_LINK' : 'PAYPHONE';
 
         if (!$this->isManual && Auth::check() && Auth::user()->patient) {
             $patient = Auth::user()->patient;
@@ -460,7 +461,7 @@ class BookingWizard extends Component
         $this->password = '';
         $this->reason = '';
         $this->patientExists = false;
-        $this->paymentMethod = $this->isManual ? 'PAYMENT_LINK' : 'BANK_TRANSFER';
+        $this->paymentMethod = $this->isManual ? 'PAYMENT_LINK' : 'PAYPHONE';
         $this->confirmedAppointmentId = null;
         $this->confirmedAppointmentCode = null;
         $this->errorMessage = null;
@@ -722,12 +723,13 @@ class BookingWizard extends Component
             $amount = $this->calculateTotalAmount();
 
             $paymentMethodValue = match ($this->paymentMethod) {
+                'PAYPHONE' => 'PAYPHONE',
                 'CREDIT_CARD' => 'CREDIT_CARD',
                 'PAYMENT_LINK' => 'PAYMENT_LINK',
                 'BANK_TRANSFER' => 'BANK_TRANSFER',
                 'CASH' => 'CASH',
                 'CARD_ONSITE' => 'CARD_ONSITE',
-                default => 'BANK_TRANSFER',
+                default => 'PAYPHONE',
             };
 
             $notes = $this->reason ?: '';
@@ -804,6 +806,12 @@ class BookingWizard extends Component
                         logger()->error('Error enviando notificación de enlace de pago DataLink: ' . $mailException->getMessage());
                     }
                 }
+            }
+
+            // Si el paciente eligió Payphone Cajita de Pagos (flujo en línea con monto > 0), redirigir al checkout oficial
+            if (! $this->isManual && $this->paymentMethod === 'PAYPHONE' && (float) $amount > 0) {
+                $this->redirect(URL::signedRoute('payphone.checkout', ['appointment' => $appointment->id]));
+                return;
             }
 
             $this->step = 5;

@@ -8,7 +8,7 @@
     transferModal: false,
     rescheduleModal: false,
     reviewModal: false,
-    paymentTab: 'transfer',
+    paymentTab: 'payphone',
     paymentLinkRef: '',
     paymentProvider: 'Enlace Oficial SurHospital',
     cardHolder: '{{ strtoupper(auth()->user()->name) }}',
@@ -420,8 +420,12 @@
                         </div>
                     </div>
 
-                    <!-- Pestañas de Pago (Tarjeta oculta temporalmente) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- Pestañas de Pago (Payphone habilitado) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" @click="paymentTab = 'payphone'" class="p-3 rounded-2xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer text-center" :class="paymentTab === 'payphone' ? 'border-orange-500 bg-white text-orange-700 shadow-md ring-2 ring-orange-500/20' : 'border-slate-200 bg-slate-50/60 text-slate-600 hover:bg-white'">
+                            <span class="w-5 h-5 rounded-md bg-orange-500 text-white inline-flex items-center justify-center font-black text-[11px]">P</span>
+                            <span>Payphone en Línea</span>
+                        </button>
                         @if(false)
                         <button type="button" @click="paymentTab = 'card'" class="p-3 rounded-2xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer text-center" :class="paymentTab === 'card' ? 'border-brand-primary bg-white text-brand-primary shadow-md ring-2 ring-brand-primary/20' : 'border-slate-200 bg-slate-50/60 text-slate-600 hover:bg-white'">
                             <span>💳</span>
@@ -436,6 +440,36 @@
                             <span>🏦</span>
                             <span>Transferencia Bancaria</span>
                         </button>
+                    </div>
+
+                    <!-- Opción 0: Payphone Cajita de Pagos -->
+                    <div x-show="paymentTab === 'payphone'" class="bg-white p-5 sm:p-6 rounded-2xl border border-orange-200/90 shadow-2xs space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-base shadow-xs">
+                                    P
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-slate-900 block">Pago en Línea con Payphone (Cajita de Pagos)</span>
+                                    <span class="text-[10px] text-emerald-600 font-semibold">⚡ Visa, Mastercard, Diners, Discover o App Payphone • Confirmación inmediata</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Serás dirigido a la pantalla segura de <strong>Cajita de Pagos Payphone</strong> para completar el pago de <strong>${{ number_format($appointment->total_amount, 2) }} USD</strong> y confirmar automáticamente tu cita médica <strong>#{{ $appointment->code }}</strong>.
+                        </p>
+
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-[11px] text-slate-500 flex items-center gap-1">
+                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <span>Procesado vía Payphone Oficial</span>
+                            </span>
+                            <a href="{{ \Illuminate\Support\Facades\URL::signedRoute('payphone.checkout', ['appointment' => $appointment->id]) }}" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2">
+                                <span>Pagar ${{ number_format($appointment->total_amount, 2) }} con Payphone</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Opción 1: Tarjeta Instantánea (Oculta temporalmente) -->

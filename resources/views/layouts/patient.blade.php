@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="origin-when-cross-origin">
 
     <title>{{ $title ?? $branding->title('patient') }}</title>
 
@@ -15,6 +16,7 @@
     <!-- Scripts & Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+    @stack('head')
 </head>
 <body class="font-sans antialiased text-slate-800 bg-[#F7F8FC] min-h-full flex flex-col selection:bg-brand-500 selection:text-white">
 
